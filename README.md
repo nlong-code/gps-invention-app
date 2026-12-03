@@ -1,32 +1,41 @@
-# React + TypeScript + Vite
+# The Global Positioning System (GPS) — React & TypeScript Navigation App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Author:** Norma Long  
+**Date:** December 1, 2026  
+**Course:** Innovative Web Development — Week 6 Assignment: Navigation  
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This multi-page React and TypeScript web application showcases the invention, history, and technical mechanics of the **Global Positioning System (GPS)**. Built with Vite, React Router, TypeScript, and Bootstrap 5, the application demonstrates client-side routing across three interactive views and modular component design.
 
-## React Compiler
+## Features & Architecture
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Client-Side Routing (`react-router-dom`):** Seamless navigation without full page reloads across three routes:
+  - `/` (**Overview**): Introduces GPS and highlights key milestones using reusable card components.
+  - `/history` (**History & Pioneers**): Presents a chronological timeline of major breakthroughs, including Dr. Gladys West's geoid modeling, Dr. Bradford Parkinson, and the 2000 removal of Selective Availability.
+  - `/how-it-works` (**How GPS Works**): Explains 3D satellite trilateration and features an interactive signal travel-time calculator.
+- **Modular Components (`src/components/`):**
+  - `Navbar.tsx`: Responsive Bootstrap 5 navigation bar with active route highlighting.
+  - `Footer.tsx`: Persistent footer displaying project attribution.
+  - `TriviaCard.tsx`: Reusable typed UI card component for presenting structured facts.
+  - `HomePage.tsx`, `HistoryPage.tsx`, and `HowItWorksPage.tsx`: Dedicated page components.
+- **TypeScript Integration (`src/types/gps.ts`):** Enforces strict type safety using custom interfaces (`Milestone`, `TriviaCardProps`, and `SignalCalculationResult`) alongside the typed `calculateSignalTravelTime()` function.
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+gps-invention-app/
+├── index.html
+├── README.md
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── types/
+    │   └── gps.ts
+    └── components/
+        ├── Navbar.tsx
+        ├── Footer.tsx
+        ├── TriviaCard.tsx
+        ├── HomePage.tsx
+        ├── HistoryPage.tsx
+        └── HowItWorksPage.tsx
