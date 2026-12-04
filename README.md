@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-The application is a multi-page web application built using both React and TypeScript for the front-end to demonstrate the **Global Positioning System (GPS)** as an invention, in its historical development and its technology. The application was developed using Vite, React Router, TypeScript and Bootstrap 5. It also shows how you can use client-side routing on multiple pages to show user interaction across three different views, and how to write reusable code using modular components.
+The web application is multi page, it utilizes React and TypeScript at the front end to show users how GPS works and has worked historically, from a technological standpoint. It was created with Vite, React Router, TypeScript and Bootstrap 5. Additionally, this project will provide examples of how to implement client side routing among multiple pages to represent user interaction on three different views, and examples of writing reusable code by utilizing modular components.
 
 ## Features & Architecture
 
