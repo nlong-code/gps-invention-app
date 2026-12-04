@@ -10,35 +10,33 @@ The application is a multi-page web application built using both React and TypeS
 
 ## Features & Architecture
 
-- **Client-Side Routing (`react-router-dom`):** Seamless navigation without full page reloads across three routes:
-  - `/` (**Overview**): Introduces GPS and highlights key milestones using reusable card components.
-  - `/history` (**History & Pioneers**): Presents a chronological timeline of major breakthroughs, including Dr. Gladys West's geoid modeling, Dr. Bradford Parkinson, and the 2000 removal of Selective Availability.
-  - `/how-it-works` (**How GPS Works**): Explains 3D satellite trilateration and features an interactive signal travel-time calculator.
+- **Client-Side Routing (`react-router-dom`):** Navigation from one route to another in the application without reloading the full page , three routes:
+  - `/` (**Overview**): introduce gps , show all key milestones on this site by creating reusable card component.
+  - `/history` (**History & Pioneers**): timeline of all the major breakthroughs that were made on gps. Dr. Gladys West's geoid modeling , dr. Bradford Parkinson , the removal of Selective Availability in 2000.
+  - `/how-it-works` (**How GPS Works**): explain 3d satellite trilateration , create interactive signal travel time calculator.
 - **Modular Components (`src/components/`):**
-  - `Navbar.tsx`: Responsive Bootstrap 5 navigation bar with active route highlighting.
-  - `Footer.tsx`: Persistent footer displaying project attribution.
-  - `TriviaCard.tsx`: Reusable typed UI card component for presenting structured facts.
+  - `Navbar.tsx`:  A responsive bootstrap 5 navigation bar that provides active routes to show which one you are on.
+  - `Footer.tsx`: Present footer showing project attribution.
+  - `TriviaCard.tsx`: a reusable UI card component typed for the presentation of structured data/facts
   - `HomePage.tsx`, `HistoryPage.tsx`, and `HowItWorksPage.tsx`: Dedicated page components.
-- **TypeScript Integration (`src/types/gps.ts`):** Enforces strict type safety using custom interfaces (`Milestone`, `TriviaCardProps`, and `SignalCalculationResult`) alongside the typed `calculateSignalTravelTime()` function.
+- **TypeScript Integration (`src/types/gps.ts`):** Enforces strict type safety using custom interfaces (`Milestone`, `TriviaCardProps`, and `SignalCalculationResult`) with typed `calculateSignalTravelTime()` function.
 
 ## Project Structure
 
 ```text
-gps-invention-app/
-index.html 
-README.md 
-src/ 
-main.tsx 
-App.tsx 
-types/ 
-gps.ts 
-
-components/ 
-Navbar.tsx 
-Footer.tsx 
-TriviaCard.tsx 
-HomePage.tsx 
-HistoryPage.tsx 
-HowItWorksPage.tsx
+├── index.html
+├── README.md
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── types/
+    │   └── gps.ts
+    └── components/
+        ├── Navbar.tsx
+        ├── Footer.tsx
+        ├── TriviaCard.tsx
+        ├── HomePage.tsx
+        ├── HistoryPage.tsx
+        └── HowItWorksPage.tsx
 
 
