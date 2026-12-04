@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-The web application is multi page, it utilizes React and **TypeScript** at the front end to show users how GPS works and has worked historically, from a technological standpoint. It was created with Vite, React Router, TypeScript and Bootstrap 5. Additionally, this project will provide examples of how to implement client-side routing among multiple pages to represent user interaction on three different views, and examples of writing reusable code by utilizing modular components.
+The web application is multi page, it utilizes **React** and **TypeScript** at the front end to show users how GPS works and has worked historically, from a technological standpoint. It was created with Vite, React Router, TypeScript and Bootstrap 5. Additionally, this project will provide examples of how to implement client-side routing among multiple pages to represent user interaction on three different views, and examples of writing reusable code by utilizing modular components.
 
 ## Features & Architecture
 
