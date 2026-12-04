@@ -25,17 +25,20 @@ The application is a multi-page web application built using both React and TypeS
 
 ```text
 gps-invention-app/
-├── index.html
-├── README.md
-└── src/
-    ├── main.tsx
-    ├── App.tsx
-    ├── types/
-    │   └── gps.ts
-    └── components/
-        ├── Navbar.tsx
-        ├── Footer.tsx
-        ├── TriviaCard.tsx
-        ├── HomePage.tsx
-        ├── HistoryPage.tsx
-        └── HowItWorksPage.tsx
+index.html 
+README.md 
+src/ 
+main.tsx 
+App.tsx 
+types/ 
+gps.ts 
+
+components/ 
+Navbar.tsx 
+Footer.tsx 
+TriviaCard.tsx 
+HomePage.tsx 
+HistoryPage.tsx 
+HowItWorksPage.tsx
+
+
