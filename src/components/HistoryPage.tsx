@@ -1,21 +1,16 @@
+
 /**
  * Name: Norma Long
  * Date: December 1, 2026
  * Assignment: Week 6 Assignment - Navigation
  * File: src/components/HistoryPage.tsx
- * Purpose: History page (Page 2) detailing key pioneers and chronological milestones of GPS.
+ * Purpose: History page detailing key pioneers and chronological milestones of GPS.
  */
 
 import React from 'react';
 import type { Milestone } from '../types/gps';
 
-/**
- * Renders the History & Pioneers page.
- * Input: None
- * Output: Chronological milestone cards rendered from a strongly typed array.
- */
 const HistoryPage: React.FC = () => {
-  // Typed array containing historical milestones in the invention of GPS
   const milestones: Milestone[] = [
     {
       id: 1,
@@ -54,19 +49,94 @@ const HistoryPage: React.FC = () => {
       year: 'May 2, 2000',
       title: 'End of Selective Availability',
       description:
-        'Intentional signal degradation for civilian users was switched off, instantly improving everyday GPS accuracy from ~100 meters down to roughly 5–10 meters.',
+        'Intentional signal degradation for civilian users was switched off, improving everyday GPS accuracy.',
       keyFigure: 'U.S. Civilian GPS Policy',
     },
   ];
 
   return (
     <div className="container my-5">
-      <div className="mb-4">
+      <div className="text-center mb-5">
         <h1 className="fw-bold">History & Pioneers of GPS</h1>
         <p className="text-secondary fs-5">
-          How mathematical breakthroughs and satellite engineering turned radio timing into global navigation.
+          Meet the people whose mathematics, research, and engineering helped
+          make modern GPS possible.
         </p>
       </div>
+
+      {/* GPS Pioneer Pictures */}
+      <div className="row g-4 mb-5">
+        <div className="col-md-6">
+          <div className="card h-100 shadow border-0">
+            <img
+             src="/images/gladys-west.jpg"
+              className="card-img-top"
+              alt="Portrait of Dr. Gladys West"
+              style={{
+                height: '300px',
+                objectFit: 'contain',
+                backgroundColor: '#f1f3f5',
+              }}
+            />
+            <div className="card-body text-center">
+              <h3 className="card-title fw-bold">Dr. Gladys West</h3>
+              <p className="text-primary fw-semibold">
+                Mathematician and GPS Pioneer
+              </p>
+              <p className="card-text">
+                Dr. West developed mathematical models of Earth's shape.
+                Her calculations helped provide the foundation for accurate
+                satellite positioning and modern GPS technology.
+              </p>
+              <a
+                href="https://edu.lva.virginia.gov/changemakers/items/show/362"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline-primary"
+              >
+                Learn More
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-md-6">
+          <div className="card h-100 shadow border-0">
+            <img
+              src="/images/bradford-parkinson.jpg"
+              className="card-img-top"
+              alt="Portrait of Dr. Bradford Parkinson"
+              style={{
+                height: '300px',
+                objectFit: 'contain',
+                backgroundColor: '#f1f3f5',
+              }}
+            />
+            <div className="card-body text-center">
+              <h3 className="card-title fw-bold">Dr. Bradford Parkinson</h3>
+              <p className="text-primary fw-semibold">
+                Architect of the GPS Program
+              </p>
+              <p className="card-text">
+                Dr. Parkinson helped lead the development of the NAVSTAR GPS
+                program in 1973. His leadership helped turn the satellite
+                navigation concept into a working system.
+              </p>
+              <a
+                href="https://www.gps.gov/member/brad-parkinson"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline-primary"
+              >
+                Learn More
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* GPS Historical Timeline */}
+      <h2 className="fw-bold mb-4 text-center">GPS Historical Timeline</h2>
 
       <div className="row g-4">
         {milestones.map((item: Milestone) => (
@@ -74,10 +144,16 @@ const HistoryPage: React.FC = () => {
             <div className="card shadow-sm border-start border-primary border-4">
               <div className="card-body">
                 <div className="d-flex justify-content-between align-items-center flex-wrap mb-2">
-                  <h4 className="card-title fw-bold mb-0">{item.title}</h4>
-                  <span className="badge bg-primary fs-6">{item.year}</span>
+                  <h4 className="card-title fw-bold mb-0">
+                    {item.title}
+                  </h4>
+                  <span className="badge bg-primary fs-6">
+                    {item.year}
+                  </span>
                 </div>
+
                 <p className="card-text mt-2">{item.description}</p>
+
                 <p className="card-subtitle text-muted small">
                   <strong>Key Contributor(s):</strong> {item.keyFigure}
                 </p>

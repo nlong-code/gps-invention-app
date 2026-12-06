@@ -1,178 +1,406 @@
-/**
- * Name: Norma Long
- * Date: December 1, 2026
- * Assignment: Week 6 Assignment - Navigation
- * File: src/components/HowItWorksPage.tsx
- * Purpose: Technical explanation page (Page 3) featuring an interactive TypeScript signal travel-time function.
- */
 
-import React, { useState } from 'react';
-import type { SignalCalculationResult } from '../types/gps';
+import { useState } from 'react';
 
-/**
- * Calculates how many milliseconds a GPS radio signal takes to travel from a satellite to a receiver.
- * Control Structure: Validates that the input distance is greater than zero before dividing by the speed of light.
- * Input: distanceKm (number) - Distance between satellite and receiver in kilometers (standard orbit ~20,200 km).
- * Output: SignalCalculationResult - Object containing rounded distance, travel time in milliseconds, and status text.
- */
-export function calculateSignalTravelTime(distanceKm: number): SignalCalculationResult {
-  // Speed of light in kilometers per second (constant physical speed of GPS radio waves)
-  const speedOfLightKmPerSec: number = 299792.458;
+function HowItWorksPage() {
+  const [distance, setDistance] = useState('20200');
+  const [result, setResult] = useState<number | null>(null);
+  const [error, setError] = useState('');
 
-  // Input validation control structure to prevent zero or negative distances
-  if (distanceKm <= 0 || Number.isNaN(distanceKm)) {
-    return {
-      distanceKm: 0,
-      travelTimeMilliseconds: 0,
-      statusMessage: 'Please enter a valid positive distance in kilometers.',
-    };
-  }
+  const questions = [
+    {
+      question: 'What does GPS stand for?',
+      answers: [
+        'Global Positioning System',
+        'General Positioning Service',
+        'Geographic Public Signal',
+        'Global Personal Satellite',
+      ],
+      correct: 'Global Positioning System',
+      explanation: 'GPS stands for Global Positioning System.',
+    },
+    {
+      question: 'How many satellites are typically needed for a 3D GPS position?',
+      answers: ['One', 'Two', 'Three', 'Four'],
+      correct: 'Four',
+      explanation: 'A receiver typically uses at least four satellites to calculate its 3D position and correct its clock.',
+    },
+    {
+      question: 'What type of signals do GPS satellites send?',
+      answers: ['Sound waves', 'Radio signals', 'Water waves', 'Light beams'],
+      correct: 'Radio signals',
+      explanation: 'GPS satellites send radio signals containing location and timing information.',
+    },
+    {
+      question: 'What is trilateration?',
+      answers: [
+        'Taking photographs',
+        'Measuring temperature',
+        'Finding a location using distances from satellites',
+        'Predicting the weather',
+      ],
+      correct: 'Finding a location using distances from satellites',
+      explanation: 'Trilateration uses distance measurements from several satellites to determine a receiver’s location.',
+    },
+  ];
 
-  // Convert travel time from seconds to milliseconds (1 second = 1,000 milliseconds)
-  const timeInSeconds: number = distanceKm / speedOfLightKmPerSec;
-  const timeInMilliseconds: number = Number((timeInSeconds * 1000).toFixed(2));
+  const [questionNumber, setQuestionNumber] = useState(0);
+  const [score, setScore] = useState(0);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [finished, setFinished] = useState(false);
 
-  return {
-    distanceKm,
-    travelTimeMilliseconds: timeInMilliseconds,
-    statusMessage: `A GPS signal traveling ${distanceKm.toLocaleString()} km reaches your receiver in ${timeInMilliseconds} ms.`,
+  const calculateTime = () => {
+    const kilometers = Number(distance);
+
+    if (!distance || !Number.isFinite(kilometers) || kilometers <= 0) {
+      setError('Please enter a distance greater than zero.');
+      setResult(null);
+      return;
+    }
+
+    const speedOfLight = 299792.458;
+    const milliseconds = (kilometers / speedOfLight) * 1000;
+
+    setResult(milliseconds);
+    setError('');
   };
-}
 
-/**
- * Renders the How GPS Works page with interactive TypeScript calculation controls.
- * Input: None
- * Output: Trilateration guide and live signal travel-time calculator.
- */
-const HowItWorksPage: React.FC = () => {
-  // State variable storing the user's selected satellite distance in kilometers
-  const [distanceInput, setDistanceInput] = useState<number>(20200);
+  const selectAnswer = (selected: string) => {
+    if (answer !== null) return;
 
-  // State variable storing the structured calculation output
-  const [result, setResult] = useState<SignalCalculationResult>(() =>
-    calculateSignalTravelTime(20200)
-  );
+    setAnswer(selected);
 
-  /**
-   * Event handler triggered when the user submits the distance form.
-   * Input: event (React.FormEvent<HTMLFormElement>)
-   * Output: Updates component state with the new SignalCalculationResult.
-   */
-  const handleCalculate = (event: React.FormEvent<HTMLFormElement>): void => {
-    event.preventDefault();
-    const updatedResult: SignalCalculationResult = calculateSignalTravelTime(distanceInput);
-    setResult(updatedResult);
+    if (selected === questions[questionNumber].correct) {
+      setScore((previous) => previous + 1);
+    }
   };
+
+  const nextQuestion = () => {
+    if (questionNumber < questions.length - 1) {
+      setQuestionNumber((previous) => previous + 1);
+      setAnswer(null);
+    } else {
+      setFinished(true);
+    }
+  };
+
+  const restartQuiz = () => {
+    setQuestionNumber(0);
+    setScore(0);
+    setAnswer(null);
+    setFinished(false);
+  };
+
+  const currentQuestion = questions[questionNumber];
 
   return (
-    <div className="container my-5">
-      <h1 className="fw-bold mb-3">How GPS Works: Trilateration & Timing</h1>
-      <p className="fs-5 text-secondary mb-4">
-        GPS receivers determine your exact position by measuring how long radio signals take to
-        arrive from at least four satellites simultaneously.
-      </p>
+    <main className="container py-5">
+      <section className="text-center mb-5">
+        <span className="badge bg-primary rounded-pill px-3 py-2">
+          GPS TECHNOLOGY
+        </span>
+        <h1 className="display-4 fw-bold text-primary mt-3">
+          How GPS Works
+        </h1>
+        <p className="lead text-secondary mx-auto" style={{ maxWidth: '750px' }}>
+          Have you ever wondered how your phone knows exactly where you are?
+          GPS uses satellites orbiting Earth to help calculate your location.
+          Let's explore how it works!
+        </p>
+      </section>
 
-      <div className="row g-4">
-        {/* Explanation Column */}
-        <div className="col-lg-6">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <h4 className="card-title fw-bold">3-Step Positioning Process</h4>
-              <ol className="list-group list-group-numbered list-group-flush mt-3">
-                <li className="list-group-item">
-                  <strong>Satellite Broadcast:</strong> Each satellite continuously transmits its
-                  exact orbital location and the precise atomic timestamp when the signal left.
-                </li>
-                <li className="list-group-item">
-                  <strong>Time-of-Flight Calculation:</strong> Your phone or vehicle navigation unit
-                  compares the arrival time against the broadcast timestamp and multiplies by the
-                  speed of light.
-                </li>
-                <li className="list-group-item">
-                  <strong>3D Trilateration:</strong> Intersecting distance spheres from three
-                  satellites narrow down latitude, longitude, and altitude, while a fourth
-                  satellite synchronizes clock accuracy.
-                </li>
-              </ol>
-            </div>
-          </div>
+      <section className="card border-0 shadow-lg rounded-4 mb-5">
+        <div className="card-body p-4 text-center">
+          <h2 className="fw-bold mb-3">GPS Satellites and Earth</h2>
+          <p className="text-secondary">
+            Satellites send signals from space to GPS receivers on Earth.
+          </p>
+
+          <svg
+            viewBox="0 0 600 320"
+            role="img"
+            aria-label="GPS satellites sending signals to Earth"
+            style={{ width: '100%', maxWidth: '600px', height: 'auto' }}
+          >
+            <defs>
+              <linearGradient id="earthColor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#48c6ef" />
+                <stop offset="100%" stopColor="#1768ac" />
+              </linearGradient>
+            </defs>
+
+            <rect width="600" height="320" rx="20" fill="#071b3a" />
+
+            {Array.from({ length: 35 }).map((_, i) => (
+              <circle
+                key={i}
+                cx={(i * 83 + 29) % 590}
+                cy={(i * 47 + 15) % 300}
+                r="1.5"
+                fill="white"
+              />
+            ))}
+
+            <circle cx="300" cy="220" r="75" fill="url(#earthColor)" />
+            <path d="M255 185 L285 165 L305 190 L290 215 L260 210 Z" fill="#57c785" />
+            <path d="M320 190 L350 185 L365 215 L340 235 L315 220 Z" fill="#57c785" />
+
+            <g transform="translate(130 75)">
+              <rect x="-20" y="-10" width="40" height="20" fill="#facc15" />
+              <rect x="-45" y="-18" width="20" height="36" fill="#4387dc" />
+              <rect x="25" y="-18" width="20" height="36" fill="#4387dc" />
+              <circle cy="-20" r="5" fill="white" />
+            </g>
+
+            <g transform="translate(470 90)">
+              <rect x="-20" y="-10" width="40" height="20" fill="#facc15" />
+              <rect x="-45" y="-18" width="20" height="36" fill="#4387dc" />
+              <rect x="25" y="-18" width="20" height="36" fill="#4387dc" />
+              <circle cy="-20" r="5" fill="white" />
+            </g>
+
+            <g transform="translate(300 35)">
+              <rect x="-20" y="-10" width="40" height="20" fill="#facc15" />
+              <rect x="-45" y="-18" width="20" height="36" fill="#4387dc" />
+              <rect x="25" y="-18" width="20" height="36" fill="#4387dc" />
+              <circle cy="-20" r="5" fill="white" />
+            </g>
+
+            <path d="M130 100 L270 190 M470 115 L340 190 M300 70 L300 145"
+              stroke="#facc15" strokeWidth="3" strokeDasharray="7 6" fill="none" />
+
+            <g transform="translate(500 245)">
+              <rect x="-10" y="0" width="20" height="38" rx="5" fill="white" />
+              <rect x="-6" y="5" width="12" height="24" fill="#1768ac" />
+            </g>
+
+            <text x="130" y="125" fill="white" fontSize="13" textAnchor="middle">Satellite</text>
+            <text x="470" y="140" fill="white" fontSize="13" textAnchor="middle">Satellite</text>
+            <text x="300" y="15" fill="white" fontSize="13" textAnchor="middle">Satellite</text>
+            <text x="300" y="310" fill="white" fontSize="14" textAnchor="middle">Earth</text>
+            <text x="500" y="295" fill="white" fontSize="12" textAnchor="middle">GPS Receiver</text>
+          </svg>
+
+          <p className="small text-secondary mt-3">
+            GPS satellites send radio signals to receivers on Earth.
+          </p>
         </div>
+      </section>
 
-        {/* Interactive TypeScript Function Column */}
-        <div className="col-lg-6">
-          <div className="card h-100 shadow-sm border-primary">
-            <div className="card-header bg-primary text-white fw-bold">
-              Interactive GPS Signal Travel-Time Calculator (TypeScript)
-            </div>
-            <div className="card-body">
-              <p className="text-muted">
-                Test how fast radio signals travel from orbit to your GPS receiver. Standard GPS
-                satellites orbit at <strong>20,200 km</strong> (overhead) up to{' '}
-                <strong>25,800 km</strong> (near the horizon).
+      <section className="mb-5">
+        <h2 className="fw-bold text-center mb-4">The Three Steps of GPS</h2>
+
+        <div className="row g-4">
+          <div className="col-md-4">
+            <div className="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+              <div className="display-3 mb-3">🛰️</div>
+              <h3 className="h5 fw-bold text-primary">1. Satellites Send Signals</h3>
+              <p className="text-secondary mb-0">
+                GPS satellites orbit Earth and send radio signals containing
+                their location and the time the signal was sent.
               </p>
+            </div>
+          </div>
 
-              <form onSubmit={handleCalculate} className="mb-3">
-                <label htmlFor="distanceKmInput" className="form-label fw-semibold">
-                  Satellite-to-Receiver Distance (km):
-                </label>
-                <div className="input-group">
-                  <input
-                    id="distanceKmInput"
-                    type="number"
-                    className="form-control"
-                    value={distanceInput}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      setDistanceInput(Number(e.target.value))
-                    }
-                    min={1}
-                    max={50000}
-                    required
-                  />
-                  <button type="submit" className="btn btn-primary">
-                    Calculate Time
-                  </button>
-                </div>
-              </form>
+          <div className="col-md-4">
+            <div className="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+              <div className="display-3 mb-3">📱</div>
+              <h3 className="h5 fw-bold text-primary">2. Your Device Receives Signals</h3>
+              <p className="text-secondary mb-0">
+                Your phone or GPS receiver picks up signals and measures
+                how long they took to arrive.
+              </p>
+            </div>
+          </div>
 
-              {/* Quick Preset Buttons for Easy Testing */}
-              <div className="d-flex gap-2 flex-wrap mb-3">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => {
-                    setDistanceInput(20200);
-                    setResult(calculateSignalTravelTime(20200));
-                  }}
-                >
-                  Overhead Orbit (20,200 km)
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => {
-                    setDistanceInput(25800);
-                    setResult(calculateSignalTravelTime(25800));
-                  }}
-                >
-                  Horizon Angle (25,800 km)
-                </button>
-              </div>
-
-              {/* Calculation Output Display */}
-              <div
-                className={`alert ${
-                  result.travelTimeMilliseconds > 0 ? 'alert-success' : 'alert-warning'
-                } mb-0`}
-                role="alert"
-              >
-                <strong>Result:</strong> {result.statusMessage}
-              </div>
+          <div className="col-md-4">
+            <div className="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+              <div className="display-3 mb-3">📍</div>
+              <h3 className="h5 fw-bold text-primary">3. Your Location Is Calculated</h3>
+              <p className="text-secondary mb-0">
+                The receiver uses distances from several satellites to
+                calculate your location through trilateration.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="card border-0 shadow-lg rounded-4 mb-5">
+        <div className="card-body p-4 p-md-5">
+          <div className="text-center mb-4">
+            <div className="display-5">⏱️</div>
+            <h2 className="fw-bold text-primary mt-2">
+              GPS Signal Travel-Time Calculator
+            </h2>
+            <p className="text-secondary">
+              Enter a distance to estimate how long a GPS signal takes to travel.
+            </p>
+          </div>
+
+          <div className="mx-auto" style={{ maxWidth: '650px' }}>
+            <label htmlFor="distance" className="form-label fw-semibold">
+              Distance in kilometers
+            </label>
+
+            <input
+              id="distance"
+              type="number"
+              min="0.01"
+              step="any"
+              className="form-control form-control-lg mb-3"
+              value={distance}
+              onChange={(event) => setDistance(event.target.value)}
+            />
+
+            <button
+              type="button"
+              className="btn btn-outline-primary mb-3"
+              onClick={() => {
+                setDistance('20200');
+                setResult(null);
+                setError('');
+              }}
+            >
+              Use Typical GPS Satellite Distance
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-primary btn-lg w-100"
+              onClick={calculateTime}
+            >
+              Calculate Signal Travel Time
+            </button>
+
+            {error && <div className="alert alert-danger mt-3">{error}</div>}
+
+            {result !== null && (
+              <div className="alert alert-success text-center mt-4">
+                <h3 className="h5 fw-bold">Your Result</h3>
+                <p className="display-6 fw-bold mb-1">
+                  {result.toFixed(3)} milliseconds
+                </p>
+                <p className="mb-0">
+                  Estimated signal travel time based on the speed of light.
+                </p>
+              </div>
+            )}
+
+            <p className="small text-secondary mt-3">
+              The calculation uses the speed of light, approximately
+              299,792.458 kilometers per second. Actual GPS positioning
+              involves additional timing corrections.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="card border-0 shadow-lg rounded-4 mb-5">
+        <div className="card-body p-4 p-md-5">
+          <div className="text-center mb-4">
+            <div className="display-5">🧠</div>
+            <h2 className="fw-bold text-primary mt-2">Test Your GPS Knowledge</h2>
+            <p className="text-secondary">
+              Answer these four questions to see what you learned.
+            </p>
+          </div>
+
+          {!finished ? (
+            <div className="mx-auto" style={{ maxWidth: '700px' }}>
+              <div className="d-flex justify-content-between mb-2">
+                <strong>Question {questionNumber + 1} of {questions.length}</strong>
+                <strong className="text-primary">Score: {score}</strong>
+              </div>
+
+              <div className="progress mb-4">
+                <div
+                  className="progress-bar"
+                  style={{
+                    width: `${((questionNumber + 1) / questions.length) * 100}%`,
+                  }}
+                />
+              </div>
+
+              <h3 className="h5 fw-bold mb-4">{currentQuestion.question}</h3>
+
+              <div className="d-grid gap-2">
+                {currentQuestion.answers.map((choice) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    className={`btn text-start p-3 ${
+                      answer === null
+                        ? 'btn-outline-primary'
+                        : choice === currentQuestion.correct
+                          ? 'btn-success'
+                          : choice === answer
+                            ? 'btn-danger'
+                            : 'btn-outline-secondary'
+                    }`}
+                    onClick={() => selectAnswer(choice)}
+                    disabled={answer !== null}
+                  >
+                    {choice}
+                  </button>
+                ))}
+              </div>
+
+              {answer !== null && (
+                <div className="alert alert-info mt-4">
+                  <strong>
+                    {answer === currentQuestion.correct ? 'Correct!' : 'Not quite!'}
+                  </strong>
+                  <p className="mb-0 mt-1">{currentQuestion.explanation}</p>
+                </div>
+              )}
+
+              {answer !== null && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-lg w-100 mt-3"
+                  onClick={nextQuestion}
+                >
+                  {questionNumber === questions.length - 1
+                    ? 'See My Results'
+                    : 'Next Question'}
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-3">
+              <div className="display-2">🏆</div>
+              <h3 className="fw-bold mt-3">Quiz Completed!</h3>
+              <p className="lead">
+                You scored {score} out of {questions.length}.
+              </p>
+              <p className="text-secondary">
+                {score === questions.length
+                  ? 'Excellent work! You answered every question correctly.'
+                  : 'Good effort! Review the page and try again.'}
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                onClick={restartQuiz}
+              >
+                Try Again
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="text-center py-4">
+        <h2 className="fw-bold text-primary">Why GPS Matters</h2>
+        <p className="text-secondary mx-auto" style={{ maxWidth: '750px' }}>
+          GPS is used every day for driving directions, aviation, emergency
+          response, shipping, farming, and many other activities. It has changed
+          the way people travel, work, and communicate.
+        </p>
+        <div className="display-4 mt-3">🌎 📍 🛰️</div>
+      </section>
+    </main>
   );
-};
+}
 
 export default HowItWorksPage;
