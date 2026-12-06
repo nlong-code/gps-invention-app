@@ -1,100 +1,65 @@
-# The Global Positioning System (GPS) — React & TypeScript Navigation App
+# Global Positioning System (GPS) Application – Client-Side Navigation App
 
 **Author:** Norma Long  
-**Date:** December 1, 2026  
-**Course:** Innovative Web Development — Week 6 Assignment: Navigation
+**Date:** Dec. 01, 2026  
+**Class:** Innovative Web Development - Week 6 Task: Navigation
 
-## Project Overview
+## Overview of the Project
 
-This application is a multi-page web application built using React and TypeScript. It demonstrates the Global Positioning System (GPS), including its historical development, important contributors, and the technology behind how GPS works.
+This is a multi-page Web application made with react and typescript. The system will provide users with information about the GPS system which includes historical background of GPS; individuals who have contributed to the system; and the mechanics of how GPS functions.
 
-The application was developed using Vite, React, TypeScript, React Router, and Bootstrap 5. It demonstrates client-side routing across three different pages, user interaction, and reusable components through a modular project structure.
+This application has been created utilizing Vite, react, typescript, React Router and Bootstrap 5. This application will show client-side routing on three pages. It will allow the user to interact with it as well as utilize reusable components as a result of the modular layout of the application.
 
-## Features & Architecture
+## Characteristics & Design
 
-### Client-Side Routing (React Router)
+### Client-side Routing (React Router)
 
-The application uses `react-router-dom` to navigate between pages without reloading the entire website.
+The application utilizes react-router-dom for navigating from one page to another without having the whole webpage reload.
 
-The application includes three main routes:
+There are three main routes included within the application.
 
-- **`/` — Overview:** Introduces GPS and presents important milestones using reusable card components.
-- **`/history` — History & Pioneers:** Explores major GPS developments, including Dr. Gladys West's geoid modeling, Dr. Bradford Parkinson's contributions, and the removal of Selective Availability in 2000.
-- **`/how-it-works` — How GPS Works:** Explains 3D satellite trilateration and includes an interactive signal travel-time calculator.
+- `/` - overview: introduce GPS, discuss key milestones and present them via reusable card elements.
+- `/history` - history & pioneers: explore significant events in the evolution of GPS. Include discussion of dr. Gladys west’s geoid modeling work; dr. Bradford parkinson’s contributions; and the removal of Selective Availability in the year 2000.
+- `/how-it-works` - how GPS works: explain 3d satellite trilateration. Provide an interactive tool to allow users to input their location coordinates and display time signals take to reach those satellites.
 
-### Modular Components (`src/components/`)
+### Reusable Modular Components (src/components/)
 
-The application uses reusable components to keep the code organized and easier to maintain.
+The application utilizes reusable components to improve organization and maintenance of the code.
 
-- **Navbar.tsx:** Responsive Bootstrap 5 navigation bar that provides links between pages and indicates the active route.
-- **Footer.tsx:** Displays the project attribution and footer information.
-- **TriviaCard.tsx:** Reusable UI card component with TypeScript props for displaying structured facts and information.
-- **HomePage.tsx:** Displays the GPS overview and important milestones.
-- **HistoryPage.tsx:** Presents the history of GPS and its major contributors.
-- **HowItWorksPage.tsx:** Explains GPS technology and provides an interactive signal travel-time calculator.
+- **Navbar.tsx:** a responsive Bootstrap 5 top-level menu for linking pages together and indicating what current route you are on.
+- **Footer.tsx:** display information regarding project authorship and bottom footer information.
+- **Triviacard.tsx:** an easily usable reusable ui card element with typescript properties for presenting data that is structured factually/informationally.
+- **Homepage.tsx:** show GPS overview and important milestones.
+- **HistoryPage.tsx:** show GPS history and most influential contributors.
+- **Howitworkspage.tsx:** explain GPS technology. Provide an interactive signal travel-time calculator.
 
-### TypeScript Integration (`src/types/gps.ts`)
+### Integration with TypeScript (src/types/GPS.ts)
 
-TypeScript provides type safety throughout the application.
+Typescript is utilized to ensure type safety throughout all of the application.
 
 Custom interfaces include:
 
-- `Milestone`
-- `TriviaCardProps`
-- `SignalCalculationResult`
+- Milestone
+- Triviacardprops
+- Signalcalculationresult
 
-The project also includes a typed `calculateSignalTravelTime()` function to perform the signal travel-time calculation.
+Also included is a typed version of the calculatesignaltraveltime() function that performs the calculation of signal travel-time.
 
-## Project Structure
+## Project Layout
 
-```text
-├── index.html
-├── README.md
-├── package.json
-├── vite.config.ts
-└── src/
-    ├── main.tsx
-    ├── App.tsx
-    ├── types/
-    │   └── gps.ts
-    └── components/
-        ├── Navbar.tsx
-        ├── Footer.tsx
-        ├── TriviaCard.tsx
-        ├── HomePage.tsx
-        ├── HistoryPage.tsx
-        └── HowItWorksPage.tsx
-```
-
-## Technologies Used
-
-- React
-- TypeScript
-- Vite
-- React Router
-- Bootstrap 5
-- HTML5
-- CSS3
-
-## How to Run the Project
-
-1. Clone or download the project repository.
-2. Open the project folder in Visual Studio Code.
-3. Open the terminal.
-4. Install the project dependencies:
-
-```bash
-npm install
-```
-
-5. Start the development server:
-
-```bash
-npm run dev
-```
-
-6. Open the local URL provided by Vite in your browser.
-
-## Project Purpose
-
-The purpose of this project is to demonstrate how React, TypeScript, reusable components, and client-side routing can be used to create an interactive multi-page web application. The GPS topic also provides an opportunity to explore an important invention that continues to influence navigation, transportation, communication, and everyday life.
+- Index.html
+- README.md
+- Package.json
+- Vite.config.ts
+- Src/
+  - Main.tsx
+  - App.tsx
+  - Types/
+    - GPS.ts
+  - Components/
+    - Navbar.tsx
+    - Footer.tsx
+    - Triviacard.tsx
+    - Homepage.tsx
+    - HistoryPage.tsx
+    - Howitworkspage.tsx
